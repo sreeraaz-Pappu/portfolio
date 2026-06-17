@@ -1,0 +1,68 @@
+'use client'
+
+import { ArrowUp, FileDown } from 'lucide-react'
+import { Github, Linkedin } from '@/components/brand-icons'
+import { Button } from '@/components/ui/button'
+import { personalInfo, resumeHref } from '@/lib/site-data'
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border/40 bg-secondary/20">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10 sm:px-6 md:flex-row md:justify-between lg:px-8">
+        <div className="text-center md:text-left">
+          <p className="font-mono font-bold text-primary text-glow-cyan">
+            {personalInfo.name} Portfolio
+          </p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            System Revision 2026.06 - Engineered for intelligent systems
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button
+            render={
+              <a
+                href={resumeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+            variant="outline"
+            size="sm"
+            className="hidden border-primary/40 font-mono text-xs uppercase tracking-wider text-primary hover:bg-primary/10 sm:inline-flex"
+          >
+            <FileDown className="size-4" /> View Resume
+          </Button>
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <Github className="size-4" />
+          </a>
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <Linkedin className="size-4" />
+          </a>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <ArrowUp className="size-4" />
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-border/40 px-4 py-4 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+        (c) 2026 {personalInfo.name}. All systems operational.
+      </div>
+    </footer>
+  )
+}
