@@ -12,7 +12,7 @@ const links = [
   { label: 'About', href: '#about' },
   { label: 'Stack', href: '#stack' },
   { label: 'Systems', href: '#projects' },
-  { label: 'Credentials', href: '#credentials' },
+  { label: 'Certifications', href: '#credentials' },
   { label: 'Ask AI', href: '#ask' },
   { label: 'Contact', href: '#contact' },
 ]

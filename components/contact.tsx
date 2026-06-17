@@ -2,29 +2,65 @@
 
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, Send, Check, MapPin, GraduationCap } from 'lucide-react'
+import {
+  Mail,
+  Phone,
+  Send,
+  Check,
+  MapPin,
+  GraduationCap,
+  AlertCircle,
+} from 'lucide-react'
 import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { personalInfo } from '@/lib/site-data'
 
-export function Contact() {
-  const [sent, setSent] = useState(false)
+type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export function Contact() {
+  const [status, setStatus] = useState<FormStatus>('idle')
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const name = String(data.get('name') ?? '')
-    const email = String(data.get('email') ?? '')
-    const message = String(data.get('message') ?? '')
-    // Open the user's mail client pre-filled (frontend-only handling)
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`)
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    )
-    setSent(true)
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+
+    if (!name || !email || !message || !EMAIL_PATTERN.test(email)) {
+      setStatus('error')
+      return
+    }
+
+    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT
+    if (!endpoint) {
+      setStatus('error')
+      return
+    }
+
+    setStatus('sending')
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      })
+
+      if (!response.ok) {
+        throw new Error('Formspree submission failed')
+      }
+
+      setStatus('success')
+      form.reset()
+    } catch {
+      setStatus('error')
+    }
   }
 
   const channels = [
@@ -131,8 +167,8 @@ export function Contact() {
                   Send a Briefing
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  This frontend form opens your mail client with a prepared
-                  message. Backend delivery can be connected later.
+                  Send a message directly to my inbox. I will get back to you
+                  soon.
                 </p>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
@@ -188,18 +224,35 @@ export function Contact() {
               </div>
               <Button
                 type="submit"
+                disabled={status === 'sending'}
                 className="w-full bg-primary font-mono text-xs uppercase tracking-widest text-primary-foreground glow-cyan hover:bg-primary/90"
               >
-                {sent ? (
+                {status === 'sending' && 'Sending...'}
+                {status === 'success' && (
                   <>
-                    <Check className="size-4" /> Transmission Sent
+                    <Check className="size-4" /> Message Sent
                   </>
-                ) : (
+                )}
+                {status === 'error' && 'Try Again'}
+                {status === 'idle' && (
                   <>
                     Send Message <Send className="size-4" />
                   </>
                 )}
               </Button>
+              {status === 'success' && (
+                <p className="flex items-center gap-2 text-sm text-primary">
+                  <Check className="size-4 shrink-0" />
+                  Message sent successfully. I will get back to you soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="flex items-center gap-2 text-sm text-destructive">
+                  <AlertCircle className="size-4 shrink-0" />
+                  Something went wrong. Please try again or contact me
+                  directly by email.
+                </p>
+              )}
             </form>
           </motion.div>
         </div>
