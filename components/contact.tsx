@@ -126,14 +126,18 @@ export function Contact() {
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              {channels.map((c) => (
-                <a
+              {channels.map((c, i) => (
+                <motion.a
                   key={c.label}
                   href={c.href}
                   target={c.href.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
                   aria-label={`Open ${c.label}: ${c.value}`}
-                  className="glass group flex min-w-0 items-center gap-3 rounded-lg border border-border/60 p-3.5 transition-all hover:border-primary/50 sm:gap-4 sm:p-4"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="glass group flex min-w-0 items-center gap-3 rounded-lg border border-border/60 p-3.5 transition-all motion-safe:hover:-translate-y-1 hover:border-primary/50 sm:gap-4 sm:p-4"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <c.icon className="size-5" />
@@ -146,7 +150,7 @@ export function Contact() {
                       {c.value}
                     </span>
                   </span>
-                </a>
+                </motion.a>
               ))}
             </div>
           </motion.div>
@@ -225,7 +229,7 @@ export function Contact() {
               <Button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full bg-primary font-mono text-xs uppercase tracking-widest text-primary-foreground glow-cyan hover:bg-primary/90"
+                className="w-full bg-primary font-mono text-xs uppercase tracking-widest text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-[1.02] motion-safe:active:scale-95 disabled:motion-safe:hover:scale-100"
               >
                 {status === 'sending' && 'Sending...'}
                 {status === 'success' && (

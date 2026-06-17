@@ -29,7 +29,7 @@ export function Footer() {
             }
             variant="outline"
             size="sm"
-            className="hidden border-primary/40 font-mono text-xs uppercase tracking-wider text-primary hover:bg-primary/10 sm:inline-flex"
+            className="hidden border-primary/40 font-mono text-xs uppercase tracking-wider text-primary transition-transform duration-300 hover:bg-primary/10 motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:inline-flex"
           >
             <FileDown className="size-4" /> View Resume
           </Button>
@@ -38,7 +38,7 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <Github className="size-4" />
           </a>
@@ -47,14 +47,14 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <Linkedin className="size-4" />
           </a>
           <a
             href="#top"
             aria-label="Back to top"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <ArrowUp className="size-4" />
           </a>

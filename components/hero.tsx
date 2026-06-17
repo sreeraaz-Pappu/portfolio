@@ -23,8 +23,8 @@ export function Hero() {
     >
       <ParticlesBackground />
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.15]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-primary/10 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-accent/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 animate-float-slow bg-gradient-to-b from-primary/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 animate-float-slow bg-gradient-to-t from-accent/10 to-transparent [animation-delay:-4.5s]" />
 
       <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-4 pb-12 pt-24 sm:px-6 sm:pt-28 md:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
         <motion.div
@@ -81,7 +81,7 @@ export function Hero() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button
               render={<a href="#projects" />}
-              className="h-10 w-full bg-primary px-4 font-mono text-xs uppercase tracking-wider text-primary-foreground glow-cyan hover:bg-primary/90 sm:w-auto"
+              className="h-10 w-full bg-primary px-4 font-mono text-xs uppercase tracking-wider text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:w-auto"
             >
               <FolderGit2 className="size-4" /> View Projects
             </Button>
@@ -94,7 +94,7 @@ export function Hero() {
                 />
               }
               variant="outline"
-              className="h-10 w-full border-border px-4 font-mono text-xs uppercase tracking-wider hover:border-primary hover:text-primary sm:w-auto"
+              className="h-10 w-full border-border px-4 font-mono text-xs uppercase tracking-wider transition-transform duration-300 hover:border-primary hover:text-primary motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:w-auto"
             >
               <FileDown className="size-4" /> View Resume
             </Button>
@@ -106,25 +106,28 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="Open Pappu Sreeraaz GitHub profile"
-              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              className="group flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
-              <Github className="size-4" /> Github
+              <Github className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
+              Github
             </a>
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noreferrer"
               aria-label="Open Pappu Sreeraaz LinkedIn profile"
-              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              className="group flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
-              <Linkedin className="size-4" /> LinkedIn
+              <Linkedin className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
+              LinkedIn
             </a>
             <a
               href="#contact"
               aria-label="Jump to contact section"
-              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              className="group flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
-              <Mail className="size-4" /> Contact
+              <Mail className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
+              Contact
             </a>
           </div>
         </motion.div>

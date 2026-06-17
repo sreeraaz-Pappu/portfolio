@@ -160,7 +160,7 @@ export function AiTerminal() {
             <button
               type="submit"
               aria-label="Send query"
-              className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-md p-1 text-muted-foreground transition-all duration-300 hover:bg-primary/10 hover:text-primary motion-safe:hover:scale-110 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <CornerDownLeft className="size-4" />
             </button>
@@ -172,7 +172,7 @@ export function AiTerminal() {
             <button
               key={s}
               onClick={() => submit(s)}
-              className="rounded-full border border-border/60 px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              className="rounded-full border border-border/60 px-3 py-1 font-mono text-xs text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary motion-safe:hover:scale-105 motion-safe:active:scale-95"
             >
               {s}
             </button>

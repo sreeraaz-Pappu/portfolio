@@ -60,7 +60,7 @@ export function Navbar() {
         <a
           href="#top"
           onClick={handleAnchorClick}
-          className="font-mono text-lg font-bold tracking-tight text-primary text-glow-cyan"
+          className="font-mono text-lg font-bold tracking-tight text-primary text-glow-cyan transition-transform duration-300 motion-safe:hover:scale-105 motion-safe:active:scale-95"
         >
           Sreeraaz<span className="text-accent">.AI</span>
         </a>
@@ -71,9 +71,10 @@ export function Navbar() {
               key={l.href}
               href={l.href}
               onClick={handleAnchorClick}
-              className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              className="group relative font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
               {l.label}
+              <span className="absolute inset-x-0 -bottom-1.5 h-px origin-left scale-x-0 bg-gradient-to-r from-primary to-accent transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </div>
@@ -104,7 +105,7 @@ export function Navbar() {
             }
             variant="outline"
             size="sm"
-            className="hidden border-primary/50 font-mono text-xs uppercase tracking-wider text-primary hover:bg-primary/10 sm:inline-flex"
+            className="hidden border-primary/50 font-mono text-xs uppercase tracking-wider text-primary transition-transform duration-300 hover:bg-primary/10 motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:inline-flex"
           >
             <FileDown className="size-4" /> View Resume
           </Button>
@@ -129,10 +130,13 @@ export function Navbar() {
             className="glass overflow-hidden border-b border-border/60 md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
-              {links.map((l) => (
-                <a
+              {links.map((l, i) => (
+                <motion.a
                   key={l.href}
                   href={l.href}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
                   onClick={() => {
                     setOpen(false)
                     handleAnchorClick()
@@ -140,17 +144,20 @@ export function Navbar() {
                   className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
                 >
                   {l.label}
-                </a>
+                </motion.a>
               ))}
-              <a
+              <motion.a
                 href={resumeHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: links.length * 0.05 }}
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-md border border-primary/40 px-3 py-2 font-mono text-xs uppercase tracking-wider text-primary transition-colors hover:bg-primary/10"
               >
                 View Resume
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         )}

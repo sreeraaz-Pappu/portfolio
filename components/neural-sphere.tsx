@@ -14,7 +14,7 @@ export function NeuralSphere() {
       </div>
 
       {/* glow halo */}
-      <div className="absolute inset-[22%] rounded-full bg-primary/20 blur-3xl" />
+      <div className="absolute inset-[22%] animate-pulse-ring rounded-full bg-primary/20 blur-3xl" />
 
       {/* wireframe sphere */}
       <motion.div

@@ -32,7 +32,7 @@ export function Projects() {
             <button
               key={f}
               onClick={() => setActive(f)}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+              className={`rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95 ${
                 active === f
                   ? 'border-primary bg-primary/15 text-primary glow-cyan'
                   : 'border-border/60 text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -48,15 +48,15 @@ export function Projects() {
           className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {visible.map((p) => (
+            {visible.map((p, i) => (
               <motion.article
                 key={p.title}
                 layout
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.92, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.3 }}
-                className="group glass premium-border flex min-h-full flex-col overflow-hidden rounded-lg transition-all motion-safe:hover:-translate-y-1 hover:border-primary/50"
+                transition={{ duration: 0.35, delay: i * 0.06 }}
+                className="group glass premium-border flex min-h-full flex-col overflow-hidden rounded-lg transition-all motion-safe:hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
               >
                 <div className="relative h-48 overflow-hidden sm:h-44">
                   <Image
@@ -107,7 +107,7 @@ export function Projects() {
                           />
                         }
                         size="sm"
-                        className="flex-1 bg-primary font-mono text-xs uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
+                        className="flex-1 bg-primary font-mono text-xs uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95"
                       >
                         <ExternalLink className="size-3.5" /> Live Demo
                       </Button>
@@ -115,7 +115,7 @@ export function Projects() {
                       <Button
                         render={<a href="#contact" />}
                         size="sm"
-                        className="flex-1 bg-primary font-mono text-xs uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
+                        className="flex-1 bg-primary font-mono text-xs uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95"
                       >
                         <ExternalLink className="size-3.5" /> Discuss Project
                       </Button>
@@ -130,7 +130,7 @@ export function Projects() {
                       }
                       size="sm"
                       variant="outline"
-                      className="flex-1 border-border font-mono text-xs uppercase tracking-wider hover:border-primary hover:text-primary"
+                      className="flex-1 border-border font-mono text-xs uppercase tracking-wider transition-transform duration-300 hover:border-primary hover:text-primary motion-safe:hover:scale-105 motion-safe:active:scale-95"
                     >
                       <Github className="size-3.5" /> Source
                     </Button>
