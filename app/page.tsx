@@ -11,6 +11,10 @@ import { Footer } from '@/components/footer'
 export default function Page() {
   return (
     <main className="relative min-h-screen bg-background">
+      <div
+        aria-hidden="true"
+        className="bg-aurora pointer-events-none fixed inset-0 -z-10"
+      />
       <Navbar />
       <Hero />
       <About />

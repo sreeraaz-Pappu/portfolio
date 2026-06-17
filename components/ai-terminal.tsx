@@ -79,15 +79,23 @@ export function AiTerminal() {
 
   return (
     <section id="ask" className="relative scroll-mt-20 py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute left-[10%] top-0 size-72 rounded-full bg-accent/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-[8%] size-64 rounded-full bg-primary/10 blur-3xl" />
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="premium-border overflow-hidden rounded-lg bg-[oklch(0.1_0.02_255)] shadow-2xl glow-cyan"
+          className="premium-border relative overflow-hidden rounded-lg bg-[oklch(0.1_0.02_255)] shadow-2xl glow-cyan"
         >
-          <div className="flex flex-col gap-3 border-b border-border/60 bg-secondary/40 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-primary/10 to-transparent"
+            animate={{ y: ['-20%', '720%'] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+          />
+          <div className="relative flex flex-col gap-3 border-b border-border/60 bg-secondary/40 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex shrink-0 gap-2">
                 <span className="size-3 rounded-full bg-destructive/80" />
@@ -147,7 +155,7 @@ export function AiTerminal() {
               e.preventDefault()
               submit(input)
             }}
-            className="flex items-center gap-2 border-t border-border/60 bg-secondary/30 px-4 py-3 sm:px-5"
+            className="relative flex items-center gap-2 border-t border-border/60 bg-secondary/30 px-4 py-3 sm:px-5"
           >
             <span className="font-mono text-primary">{'>'}</span>
             <input
@@ -157,6 +165,12 @@ export function AiTerminal() {
               aria-label="Ask the AI terminal a question"
               className="min-w-0 flex-1 bg-transparent font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
             />
+            {!input && (
+              <span
+                aria-hidden="true"
+                className="animate-blink absolute left-9 h-4 w-1.5 bg-primary sm:left-10"
+              />
+            )}
             <button
               type="submit"
               aria-label="Send query"

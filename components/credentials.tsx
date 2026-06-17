@@ -30,7 +30,9 @@ export function Credentials() {
       id="credentials"
       className="relative scroll-mt-20 border-y border-border/40 bg-secondary/20 py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute left-[-6%] top-0 size-72 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-[-4%] size-72 rounded-full bg-accent/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="// Validated Expertise"
           title="Certifications & Impact"
@@ -46,7 +48,7 @@ export function Credentials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group glass premium-border rounded-lg p-5 text-center transition-all motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] sm:p-6"
+                className="group glass premium-border-anim rounded-lg p-5 text-center transition-all motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 sm:p-6"
               >
                 <div className="mx-auto flex size-14 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 transition-transform duration-300 group-hover:rotate-6">
                   <Icon className="size-7 text-primary" />

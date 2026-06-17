@@ -8,7 +8,9 @@ import { education, heroMetrics, personalInfo } from '@/lib/site-data'
 export function About() {
   return (
     <section id="about" className="relative scroll-mt-20 py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute left-[-6%] top-10 size-72 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-[-4%] size-64 rounded-full bg-accent/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="// Profile"
           title="About the Architect"

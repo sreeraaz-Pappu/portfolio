@@ -35,6 +35,7 @@ function handleAnchorClick() {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState('#top')
   const mounted = useSyncExternalStore(
     subscribeMounted,
     () => true,
@@ -47,6 +48,25 @@ export function Navbar() {
     onScroll()
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector(l.href))
+      .filter((el): el is Element => Boolean(el))
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActiveHref(`#${visible.target.id}`)
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
+    )
+
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -66,17 +86,29 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-5 md:flex lg:gap-7">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={handleAnchorClick}
-              className="group relative font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
-            >
-              {l.label}
-              <span className="absolute inset-x-0 -bottom-1.5 h-px origin-left scale-x-0 bg-gradient-to-r from-primary to-accent transition-transform duration-300 group-hover:scale-x-100" />
-            </a>
-          ))}
+          {links.map((l) => {
+            const isActive = activeHref === l.href
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={handleAnchorClick}
+                aria-current={isActive ? 'true' : undefined}
+                className={cn(
+                  'group relative font-mono text-xs font-medium uppercase tracking-wider transition-colors hover:text-primary',
+                  isActive ? 'text-primary' : 'text-muted-foreground',
+                )}
+              >
+                {l.label}
+                <span
+                  className={cn(
+                    'absolute inset-x-0 -bottom-1.5 h-px origin-left bg-gradient-to-r from-primary to-accent transition-transform duration-300 group-hover:scale-x-100',
+                    isActive ? 'scale-x-100' : 'scale-x-0',
+                  )}
+                />
+              </a>
+            )
+          })}
         </div>
 
         <div className="flex items-center gap-2">

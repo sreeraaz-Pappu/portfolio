@@ -105,6 +105,8 @@ export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-20 py-16 sm:py-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-primary/10 to-transparent" />
+      <div className="pointer-events-none absolute right-[-6%] top-1/3 size-72 rounded-full bg-accent/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-[-4%] size-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <motion.div
@@ -117,7 +119,10 @@ export function Contact() {
               {'// Establish Connection'}
             </p>
             <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-              Let&apos;s Build Something Intelligent
+              Let&apos;s Build Something{' '}
+              <span className="bg-gradient-to-r from-primary via-foreground to-accent bg-clip-text text-transparent">
+                Intelligent
+              </span>
             </h2>
             <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
               Open for internships, research collaborations, AI/ML projects,
@@ -137,7 +142,7 @@ export function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="glass group flex min-w-0 items-center gap-3 rounded-lg border border-border/60 p-3.5 transition-all motion-safe:hover:-translate-y-1 hover:border-primary/50 sm:gap-4 sm:p-4"
+                  className="glass premium-border-anim group flex min-w-0 items-center gap-3 rounded-lg p-3.5 transition-all motion-safe:hover:-translate-y-1 sm:gap-4 sm:p-4"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <c.icon className="size-5" />
@@ -160,7 +165,7 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="glass premium-border rounded-lg p-5 sm:p-8"
+            className="glass premium-border-anim rounded-lg p-5 sm:p-8"
           >
             <form onSubmit={onSubmit} className="space-y-5">
               <div>
