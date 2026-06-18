@@ -2,6 +2,7 @@
 
 import { useRef, useState, type MouseEvent } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import {
   AnimatePresence,
   motion,
@@ -13,7 +14,6 @@ import { ArrowRight, ExternalLink, Layers3, Sparkles } from 'lucide-react'
 import { Github } from '@/components/brand-icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { SectionHeading } from '@/components/section-heading'
 import { personalInfo, projects, type Project } from '@/lib/site-data'
 
 const filters = ['All', 'AI/ML', 'Full Stack', 'Web'] as const
@@ -29,13 +29,7 @@ export function Projects() {
       <div className="pointer-events-none absolute right-[-6%] top-10 size-80 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-[-4%] size-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="// Deployed Systems"
-          title="Precision Engineering & Neural Deployments"
-          description="Production-grade systems spanning computer vision, secure platforms, and intelligent web tooling."
-        />
-
-        <div className="mt-10 flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           {filters.map((f) => (
             <button
               key={f}
@@ -163,7 +157,7 @@ function ProjectCard({ project: p, index: i }: { project: Project; index: number
             </Button>
           ) : (
             <Button
-              render={<a href="#contact" />}
+              render={<Link href="/contact" />}
               size="sm"
               className="flex-1 bg-primary font-mono text-xs uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95"
             >

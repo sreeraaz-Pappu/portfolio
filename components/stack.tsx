@@ -18,7 +18,6 @@ import {
   Table2,
   type LucideIcon,
 } from 'lucide-react'
-import { SectionHeading } from '@/components/section-heading'
 import { skills } from '@/lib/site-data'
 
 const iconMap: Record<string, LucideIcon> = {
@@ -50,13 +49,7 @@ export function Stack() {
       <div className="pointer-events-none absolute right-[-6%] top-0 size-80 rounded-full bg-accent/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-[-4%] size-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="// Capabilities"
-          title="Neural Architecture Stack"
-          description="The languages, frameworks, and intelligence tooling powering every deployment."
-        />
-
-        <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-2 lg:gap-10">
+        <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
           {skills.map((group, gi) => (
             <motion.div
               key={group.title}

@@ -4,6 +4,10 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { MotionConfig } from 'framer-motion'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
+import { Navbar } from '@/components/navbar'
+import { Footer } from '@/components/footer'
+import { ScrollProgress } from '@/components/scroll-progress'
+import { PageTransition } from '@/components/page-transition'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -96,7 +100,20 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+          <MotionConfig reducedMotion="user">
+            <div className="relative min-h-screen bg-background">
+              <div
+                aria-hidden="true"
+                className="bg-aurora pointer-events-none fixed inset-0 -z-10"
+              />
+              <ScrollProgress />
+              <Navbar />
+              <PageTransition>
+                <main className="relative">{children}</main>
+              </PageTransition>
+              <Footer />
+            </div>
+          </MotionConfig>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

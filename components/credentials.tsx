@@ -11,7 +11,6 @@ import {
   Presentation,
   type LucideIcon,
 } from 'lucide-react'
-import { SectionHeading } from '@/components/section-heading'
 import { achievements, certificates } from '@/lib/site-data'
 
 const icons: Record<string, LucideIcon> = {
@@ -33,12 +32,7 @@ export function Credentials() {
       <div className="pointer-events-none absolute left-[-6%] top-0 size-72 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 right-[-4%] size-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="// Validated Expertise"
-          title="Certifications & Impact"
-        />
-
-        <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {certificates.map((c, i) => {
             const Icon = icons[c.icon]
             return (

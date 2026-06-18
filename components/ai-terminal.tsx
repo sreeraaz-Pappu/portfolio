@@ -60,20 +60,44 @@ export function AiTerminal() {
     { type: 'response', text: resolve('who is pappu') },
   ])
   const [input, setInput] = useState('')
+  const [typingIndex, setTypingIndex] = useState<number | null>(null)
+  const [revealLength, setRevealLength] = useState(0)
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
-  }, [lines])
+  }, [lines, revealLength])
+
+  useEffect(() => {
+    if (typingIndex === null) return
+    const fullText = lines[typingIndex]?.text ?? ''
+    let revealed = 0
+    const interval = setInterval(() => {
+      revealed += 2
+      if (revealed >= fullText.length) {
+        setRevealLength(fullText.length)
+        setTypingIndex(null)
+        clearInterval(interval)
+      } else {
+        setRevealLength(revealed)
+      }
+    }, 16)
+    return () => clearInterval(interval)
+  }, [typingIndex, lines])
 
   const submit = (value: string) => {
     const v = value.trim()
     if (!v) return
-    setLines((prev) => [
-      ...prev,
-      { type: 'query', text: `Query: '${v}'` },
-      { type: 'response', text: resolve(v) },
-    ])
+    setLines((prev) => {
+      const next = [
+        ...prev,
+        { type: 'query' as const, text: `Query: '${v}'` },
+        { type: 'response' as const, text: resolve(v) },
+      ]
+      setTypingIndex(next.length - 1)
+      setRevealLength(0)
+      return next
+    })
     setInput('')
   }
 
@@ -139,12 +163,22 @@ export function AiTerminal() {
                   </p>
                 )
               }
+              const isTyping = typingIndex === i
+              const displayText = isTyping
+                ? line.text.slice(0, revealLength)
+                : line.text
               return (
                 <p
                   key={`${line.type}-${i}`}
                   className="pl-1 text-muted-foreground"
                 >
-                  {line.text}
+                  {displayText}
+                  {isTyping && (
+                    <span
+                      aria-hidden="true"
+                      className="animate-blink ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-muted-foreground"
+                    />
+                  )}
                 </p>
               )
             })}

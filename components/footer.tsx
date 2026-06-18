@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { ArrowUp, FileDown } from 'lucide-react'
 import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
@@ -51,13 +52,13 @@ export function Footer() {
           >
             <Linkedin className="size-4" />
           </a>
-          <a
-            href="#top"
-            aria-label="Back to top"
+          <Link
+            href="/"
+            aria-label="Back to home"
             className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <ArrowUp className="size-4" />
-          </a>
+          </Link>
         </div>
       </div>
       <div className="border-t border-border/40 px-4 py-4 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

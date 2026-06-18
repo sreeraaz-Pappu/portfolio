@@ -1,31 +1,20 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
-  Atom,
   BrainCircuit,
-  Eye,
   FileDown,
   FolderGit2,
-  Hand,
   Mail,
   MapPin,
-  Server,
   Sparkles,
 } from 'lucide-react'
 import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
-import { HandTrackingVisual } from '@/components/hand-tracking-visual'
+import { HeroVisual } from '@/components/hero-visual'
 import { ParticlesBackground } from '@/components/particles-background'
 import { heroMetrics, personalInfo, resumeHref } from '@/lib/site-data'
-
-const techBadges = [
-  { label: 'TensorFlow', icon: BrainCircuit, pos: 'left-[-4%] top-[8%]' },
-  { label: 'OpenCV', icon: Eye, pos: 'right-[-2%] top-[18%]' },
-  { label: 'MediaPipe', icon: Hand, pos: 'left-[2%] bottom-[10%]' },
-  { label: 'Next.js', icon: Atom, pos: 'right-[-4%] bottom-[20%]' },
-  { label: 'Node.js', icon: Server, pos: 'left-[40%] bottom-[-4%]' },
-] as const
 
 export function Hero() {
   return (
@@ -92,7 +81,7 @@ export function Hero() {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button
-              render={<a href="#projects" />}
+              render={<Link href="/projects" />}
               className="h-10 w-full bg-primary px-4 font-mono text-xs uppercase tracking-wider text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:w-auto"
             >
               <FolderGit2 className="size-4" /> View Projects
@@ -133,14 +122,14 @@ export function Hero() {
               <Linkedin className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
               LinkedIn
             </a>
-            <a
-              href="#contact"
-              aria-label="Jump to contact section"
+            <Link
+              href="/contact"
+              aria-label="Go to contact page"
               className="group flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
               <Mail className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
               Contact
-            </a>
+            </Link>
           </div>
         </motion.div>
 
@@ -150,19 +139,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.2 }}
           className="relative flex items-center justify-center pb-4 lg:pb-0"
         >
-          <HandTrackingVisual />
-          {techBadges.map((b, i) => (
-            <motion.span
-              key={b.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 + i * 0.12 }}
-              className={`absolute hidden animate-float items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground shadow-lg backdrop-blur sm:flex ${b.pos}`}
-              style={{ animationDelay: `${i * 0.7}s` }}
-            >
-              <b.icon className="size-3 text-primary" /> {b.label}
-            </motion.span>
-          ))}
+          <HeroVisual />
         </motion.div>
       </div>
     </section>

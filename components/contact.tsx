@@ -86,7 +86,7 @@ export function Contact() {
       icon: MapPin,
       label: 'Location',
       value: personalInfo.location,
-      href: '#contact',
+      href: null,
     },
     {
       icon: Linkedin,
@@ -115,48 +115,66 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary text-glow-cyan">
-              {'// Establish Connection'}
-            </p>
-            <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
-              Let&apos;s Build Something{' '}
-              <span className="bg-gradient-to-r from-primary via-foreground to-accent bg-clip-text text-transparent">
-                Intelligent
-              </span>
+            <h2 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-accent">
+              <Mail className="size-5" /> Direct Channels
             </h2>
-            <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
-              Open for internships, research collaborations, AI/ML projects,
-              full-stack development roles, and innovative technology
-              opportunities.
+            <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
+              Every channel below reaches me directly. Pick whichever is most
+              convenient.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              {channels.map((c, i) => (
-                <motion.a
-                  key={c.label}
-                  href={c.href}
-                  target={c.href.startsWith('http') ? '_blank' : undefined}
-                  rel="noreferrer"
-                  aria-label={`Open ${c.label}: ${c.value}`}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="glass premium-border-anim group flex min-w-0 items-center gap-3 rounded-lg p-3.5 transition-all motion-safe:hover:-translate-y-1 sm:gap-4 sm:p-4"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <c.icon className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {c.label}
+              {channels.map((c, i) => {
+                const content = (
+                  <>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <c.icon className="size-5" />
                     </span>
-                    <span className="break-words font-mono text-sm text-foreground">
-                      {c.value}
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {c.label}
+                      </span>
+                      <span className="break-words font-mono text-sm text-foreground">
+                        {c.value}
+                      </span>
                     </span>
-                  </span>
-                </motion.a>
-              ))}
+                  </>
+                )
+                const className =
+                  'glass premium-border-anim group flex min-w-0 items-center gap-3 rounded-lg p-3.5 transition-all motion-safe:hover:-translate-y-1 sm:gap-4 sm:p-4'
+
+                if (!c.href) {
+                  return (
+                    <motion.div
+                      key={c.label}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.06 }}
+                      className={className}
+                    >
+                      {content}
+                    </motion.div>
+                  )
+                }
+
+                return (
+                  <motion.a
+                    key={c.label}
+                    href={c.href}
+                    target={c.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    aria-label={`Open ${c.label}: ${c.value}`}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.06 }}
+                    className={className}
+                  >
+                    {content}
+                  </motion.a>
+                )
+              })}
             </div>
           </motion.div>
 
