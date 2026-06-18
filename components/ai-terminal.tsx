@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CornerDownLeft, Cpu, DatabaseZap, Radar } from 'lucide-react'
+import { SectionHeading } from '@/components/section-heading'
 import { personalInfo } from '@/lib/site-data'
 
 type Line = { type: 'query' | 'response' | 'system'; text: string }
@@ -102,16 +103,21 @@ export function AiTerminal() {
   }
 
   return (
-    <section id="ask" className="relative scroll-mt-20 py-16 sm:py-24">
+    <section className="relative scroll-mt-24 py-16 sm:py-24">
       <div className="pointer-events-none absolute left-[10%] top-0 size-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 right-[8%] size-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="// Local Knowledge Engine"
+          title="Ask the AI Terminal"
+          description="A frontend knowledge engine that answers recruiter questions instantly. No external API, no data leaves this page."
+        />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="premium-border relative overflow-hidden rounded-lg bg-[oklch(0.1_0.02_255)] shadow-2xl glow-cyan"
+          className="premium-border relative mt-10 overflow-hidden rounded-2xl bg-[#070a10] shadow-2xl glow-cyan sm:mt-14"
         >
           <motion.div
             aria-hidden="true"

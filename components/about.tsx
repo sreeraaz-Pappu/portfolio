@@ -15,7 +15,7 @@ const recruiterValue = [
 
 export function About() {
   return (
-    <section id="about" className="relative scroll-mt-20 py-16 sm:py-24">
+    <section className="relative scroll-mt-24 py-16 sm:py-24">
       <div className="pointer-events-none absolute left-[-6%] top-10 size-72 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 right-[-4%] size-64 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -31,7 +31,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="glass h-fit rounded-lg border border-border/60 p-5 sm:p-6"
+            className="glass h-fit rounded-3xl border border-border p-6 sm:p-7"
           >
             <h3 className="font-mono text-sm uppercase tracking-wider text-accent">
               Coordinates
@@ -50,7 +50,7 @@ export function About() {
               ].map((s) => (
                 <div
                   key={s.l}
-                  className="rounded-lg border border-border/60 bg-secondary/40 p-2.5 sm:p-3"
+                  className="glass-soft rounded-2xl border border-border p-2.5 sm:p-3"
                 >
                   <p className="text-xl font-bold text-primary text-glow-cyan sm:text-2xl">
                     {s.v}
@@ -90,13 +90,13 @@ export function About() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="glass premium-border-anim rounded-lg p-5 sm:p-6"
+            className="glass premium-border-anim rounded-3xl p-6 sm:p-7"
           >
             <h3 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-accent">
               <Compass className="size-5" /> Current Focus
@@ -119,7 +119,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="glass premium-border-anim rounded-lg p-5 sm:p-6"
+            className="glass premium-border-anim rounded-3xl p-6 sm:p-7"
           >
             <h3 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-accent">
               <Target className="size-5" /> Recruiter Value

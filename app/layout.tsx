@@ -7,7 +7,8 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { ScrollProgress } from '@/components/scroll-progress'
-import { PageTransition } from '@/components/page-transition'
+import { SmoothScrollProvider } from '@/components/smooth-scroll-provider'
+import { CursorGlow } from '@/components/cursor-glow'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -101,18 +102,23 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <MotionConfig reducedMotion="user">
-            <div className="relative min-h-screen bg-background">
-              <div
-                aria-hidden="true"
-                className="bg-aurora pointer-events-none fixed inset-0 -z-10"
-              />
-              <ScrollProgress />
-              <Navbar />
-              <PageTransition>
+            <SmoothScrollProvider>
+              <div className="relative min-h-screen bg-background">
+                <div
+                  aria-hidden="true"
+                  className="bg-aurora pointer-events-none fixed inset-0 -z-10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="bg-noise pointer-events-none fixed inset-0 -z-10"
+                />
+                <CursorGlow />
+                <ScrollProgress />
+                <Navbar />
                 <main className="relative">{children}</main>
-              </PageTransition>
-              <Footer />
-            </div>
+                <Footer />
+              </div>
+            </SmoothScrollProvider>
           </MotionConfig>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

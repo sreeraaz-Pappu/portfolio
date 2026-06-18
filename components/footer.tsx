@@ -1,14 +1,26 @@
 'use client'
 
-import Link from 'next/link'
 import { ArrowUp, FileDown } from 'lucide-react'
 import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
+import { useLenis } from '@/components/smooth-scroll-provider'
 import { personalInfo, resumeHref } from '@/lib/site-data'
 
 export function Footer() {
+  const lenisRef = useLenis()
+
+  const scrollToTop = (e: React.MouseEvent) => {
+    e.preventDefault()
+    const el = document.querySelector('#top')
+    if (lenisRef?.current && el) {
+      lenisRef.current.scrollTo(el as HTMLElement, { offset: 0 })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   return (
-    <footer className="border-t border-border/40 bg-secondary/20">
+    <footer className="relative border-t border-border/60 bg-secondary/20">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10 sm:px-6 md:flex-row md:justify-between lg:px-8">
         <div className="text-center md:text-left">
           <p className="font-mono font-bold text-primary text-glow-cyan">
@@ -39,7 +51,7 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
+            className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <Github className="size-4" />
           </a>
@@ -48,17 +60,18 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
+            className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <Linkedin className="size-4" />
           </a>
-          <Link
-            href="/"
-            aria-label="Back to home"
-            className="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
+          <a
+            href="#top"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             <ArrowUp className="size-4" />
-          </Link>
+          </a>
         </div>
       </div>
       <div className="border-t border-border/40 px-4 py-4 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

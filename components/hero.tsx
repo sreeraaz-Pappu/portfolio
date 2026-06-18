@@ -1,9 +1,9 @@
 'use client'
 
-import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import {
-  BrainCircuit,
+  ChevronDown,
   FileDown,
   FolderGit2,
   Mail,
@@ -12,62 +12,89 @@ import {
 } from 'lucide-react'
 import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
-import { HeroVisual } from '@/components/hero-visual'
+import { MagneticButton } from '@/components/magnetic-button'
+import { NeuralCodeEngine } from '@/components/neural-code-engine'
 import { ParticlesBackground } from '@/components/particles-background'
+import { useLenis } from '@/components/smooth-scroll-provider'
 import { heroMetrics, personalInfo, resumeHref } from '@/lib/site-data'
 
 export function Hero() {
+  const ref = useRef<HTMLDivElement>(null)
+  const lenisRef = useLenis()
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  })
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 60])
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+
+  const scrollToAbout = () => {
+    const el = document.querySelector('#about')
+    if (!el) return
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(el as HTMLElement, { offset: -88 })
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <section
+      ref={ref}
       id="top"
-      className="relative overflow-hidden border-b border-border/40"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden border-b border-border/60"
     >
       <ParticlesBackground />
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.15]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 animate-float-slow bg-gradient-to-b from-primary/10 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 animate-float-slow bg-gradient-to-t from-accent/10 to-transparent [animation-delay:-4.5s]" />
+      <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.1]" />
+      <div className="pointer-events-none absolute left-1/2 top-[-10%] size-[60rem] -translate-x-1/2 rounded-full bg-[var(--neon-cyan)]/8 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-[-20%] right-[-10%] size-[40rem] rounded-full bg-[var(--neon-purple)]/8 blur-3xl" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-4 pb-12 pt-24 sm:px-6 sm:pt-28 md:pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
+      <motion.div
+        style={{ opacity: fade }}
+        className="relative mx-auto grid flex-1 max-w-7xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 sm:pt-32 md:pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8"
+      >
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          className="glass premium-border relative rounded-lg p-5 sm:p-8"
+          style={{ y: contentY }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-primary text-glow-cyan">
+            <span className="glass-soft inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-primary text-glow-cyan">
               <Sparkles className="size-3.5" /> Open to AI/ML &amp; Full Stack
               Roles
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+            <span className="glass-soft inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <MapPin className="size-3.5" /> Andhra Pradesh
             </span>
           </div>
-          <h1 className="mt-4 text-balance text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+
+          <h1 className="mt-6 text-balance text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
             {personalInfo.firstName}
             <br />
             <span className="bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent">
               {personalInfo.lastName}
             </span>
           </h1>
-          <p className="mt-4 flex items-center gap-2 text-pretty font-medium text-accent text-glow-purple">
-            <BrainCircuit className="hidden size-5 shrink-0 sm:block" />
+
+          <p className="mt-6 max-w-xl text-pretty text-lg font-medium leading-relaxed text-foreground/85 sm:text-xl">
             {personalInfo.tagline}
           </p>
-          <p className="mt-2 max-w-2xl text-sm font-medium text-foreground/85">
+          <p className="mt-3 max-w-xl text-sm font-medium uppercase tracking-wide text-muted-foreground">
             {personalInfo.role}
           </p>
-          <p className="mt-5 max-w-md text-pretty leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
             {personalInfo.intro} Building recruiter-ready projects across
             applied computer vision, secure web platforms, and practical AI
             interfaces.
           </p>
 
-          <div className="mt-6 grid gap-2 sm:grid-cols-3">
+          <div className="mt-8 grid max-w-lg gap-2.5 sm:grid-cols-3">
             {heroMetrics.map((item) => (
               <div
                 key={item.label}
-                className="rounded-lg border border-border/60 bg-secondary/35 p-3"
+                className="glass-soft rounded-2xl border border-border p-3.5"
               >
                 <p className="font-mono text-xl font-bold text-primary text-glow-cyan">
                   {item.value}
@@ -79,29 +106,33 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button
-              render={<Link href="/projects" />}
-              className="h-10 w-full bg-primary px-4 font-mono text-xs uppercase tracking-wider text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:w-auto"
-            >
-              <FolderGit2 className="size-4" /> View Projects
-            </Button>
-            <Button
-              render={
-                <a
-                  href={resumeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              variant="outline"
-              className="h-10 w-full border-border px-4 font-mono text-xs uppercase tracking-wider transition-transform duration-300 hover:border-primary hover:text-primary motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:w-auto"
-            >
-              <FileDown className="size-4" /> View Resume
-            </Button>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <MagneticButton>
+              <Button
+                render={<a href="#projects" />}
+                className="h-12 w-full rounded-full bg-primary px-6 font-mono text-xs uppercase tracking-wider text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:active:scale-95 sm:w-auto"
+              >
+                <FolderGit2 className="size-4" /> View Projects
+              </Button>
+            </MagneticButton>
+            <MagneticButton>
+              <Button
+                render={
+                  <a
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                variant="outline"
+                className="h-12 w-full rounded-full border-border px-6 font-mono text-xs uppercase tracking-wider transition-transform duration-300 hover:border-primary hover:text-primary motion-safe:active:scale-95 sm:w-auto"
+              >
+                <FileDown className="size-4" /> View Resume
+              </Button>
+            </MagneticButton>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <div className="mt-9 flex flex-wrap items-center gap-6">
             <a
               href={personalInfo.github}
               target="_blank"
@@ -122,26 +153,51 @@ export function Hero() {
               <Linkedin className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
               LinkedIn
             </a>
-            <Link
-              href="/contact"
-              aria-label="Go to contact page"
+            <a
+              href="#contact"
+              aria-label="Jump to contact section"
               className="group flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
             >
               <Mail className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />{' '}
               Contact
-            </Link>
+            </a>
           </div>
         </motion.div>
 
         <motion.div
+          style={{ y: visualY }}
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
+          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex items-center justify-center pb-4 lg:pb-0"
         >
-          <HeroVisual />
+          <NeuralCodeEngine />
         </motion.div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
+        className="relative mx-auto flex justify-center pb-8"
+      >
+        <button
+          onClick={scrollToAbout}
+          aria-label="Scroll to about section"
+          className="flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-primary"
+        >
+          <motion.span
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center gap-1"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em]">
+              Scroll
+            </span>
+            <ChevronDown className="size-4" />
+          </motion.span>
+        </button>
+      </motion.div>
     </section>
   )
 }

@@ -15,6 +15,7 @@ import { Github, Linkedin } from '@/components/brand-icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { MagneticButton } from '@/components/magnetic-button'
 import { personalInfo } from '@/lib/site-data'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
@@ -103,21 +104,36 @@ export function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative scroll-mt-20 py-16 sm:py-24">
+    <section className="relative scroll-mt-24 py-16 sm:py-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-primary/10 to-transparent" />
       <div className="pointer-events-none absolute right-[-6%] top-1/3 size-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-[-4%] size-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary text-glow-cyan">
+          {'// Establish Connection'}
+        </p>
+        <h2 className="mt-3 max-w-2xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+          Let&apos;s Build Something{' '}
+          <span className="bg-gradient-to-r from-primary via-foreground to-accent bg-clip-text text-transparent">
+            Intelligent
+          </span>
+        </h2>
+        <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Open for internships, research collaborations, AI/ML projects,
+          full-stack development roles, and innovative technology
+          opportunities.
+        </p>
+
+        <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-accent">
+            <h3 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-accent">
               <Mail className="size-5" /> Direct Channels
-            </h2>
+            </h3>
             <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
               Every channel below reaches me directly. Pick whichever is most
               convenient.
@@ -127,7 +143,7 @@ export function Contact() {
               {channels.map((c, i) => {
                 const content = (
                   <>
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                       <c.icon className="size-5" />
                     </span>
                     <span className="min-w-0">
@@ -141,7 +157,7 @@ export function Contact() {
                   </>
                 )
                 const className =
-                  'glass premium-border-anim group flex min-w-0 items-center gap-3 rounded-lg p-3.5 transition-all motion-safe:hover:-translate-y-1 sm:gap-4 sm:p-4'
+                  'glass premium-border-anim group flex min-w-0 items-center gap-3 rounded-2xl p-3.5 transition-all motion-safe:hover:-translate-y-1 sm:gap-4 sm:p-4'
 
                 if (!c.href) {
                   return (
@@ -183,7 +199,7 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="glass premium-border-anim rounded-lg p-5 sm:p-8"
+            className="glass premium-border-anim rounded-3xl p-6 sm:p-9"
           >
             <form onSubmit={onSubmit} className="space-y-5">
               <div>
@@ -249,24 +265,26 @@ export function Contact() {
                   className="min-h-36 resize-none bg-secondary/40"
                 />
               </div>
-              <Button
-                type="submit"
-                disabled={status === 'sending'}
-                className="w-full bg-primary font-mono text-xs uppercase tracking-widest text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:hover:scale-[1.02] motion-safe:active:scale-95 disabled:motion-safe:hover:scale-100"
-              >
-                {status === 'sending' && 'Sending...'}
-                {status === 'success' && (
-                  <>
-                    <Check className="size-4" /> Message Sent
-                  </>
-                )}
-                {status === 'error' && 'Try Again'}
-                {status === 'idle' && (
-                  <>
-                    Send Message <Send className="size-4" />
-                  </>
-                )}
-              </Button>
+              <MagneticButton className="block w-full">
+                <Button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="w-full bg-primary font-mono text-xs uppercase tracking-widest text-primary-foreground glow-cyan transition-transform duration-300 hover:bg-primary/90 motion-safe:active:scale-95"
+                >
+                  {status === 'sending' && 'Sending...'}
+                  {status === 'success' && (
+                    <>
+                      <Check className="size-4" /> Message Sent
+                    </>
+                  )}
+                  {status === 'error' && 'Try Again'}
+                  {status === 'idle' && (
+                    <>
+                      Send Message <Send className="size-4" />
+                    </>
+                  )}
+                </Button>
+              </MagneticButton>
               {status === 'success' && (
                 <p className="flex items-center gap-2 text-sm text-primary">
                   <Check className="size-4 shrink-0" />

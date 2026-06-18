@@ -25,16 +25,16 @@ export function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.24em] text-primary text-glow-cyan sm:text-xs sm:tracking-[0.3em]"
+          className="glass-soft inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.24em] text-primary text-glow-cyan sm:text-xs sm:tracking-[0.3em]"
         >
           {eyebrow}
         </motion.p>
       )}
-      <h2 className="mt-3 text-balance text-3xl font-bold sm:text-4xl">
+      <h2 className="mt-4 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}
