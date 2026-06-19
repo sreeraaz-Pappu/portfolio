@@ -6,7 +6,6 @@ import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { ScrollProgress } from '@/components/scroll-progress'
 import { SmoothScrollProvider } from '@/components/smooth-scroll-provider'
 import { CursorGlow } from '@/components/cursor-glow'
 
@@ -113,7 +112,6 @@ export default function RootLayout({
                   className="bg-noise pointer-events-none fixed inset-0 -z-10"
                 />
                 <CursorGlow />
-                <ScrollProgress />
                 <Navbar />
                 <main className="relative">{children}</main>
                 <Footer />
